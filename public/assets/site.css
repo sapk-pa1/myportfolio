@@ -1,0 +1,89 @@
+/* One page of prose. Blue pen is what a person wrote or can press; highlighter is what a machine read. */
+@font-face{font-family:Newsreader;src:url(newsreader.woff2) format('woff2');font-weight:300 500;font-display:swap}
+@font-face{font-family:Hand;src:url(kalam.woff2) format('woff2');font-display:swap}
+:root{color-scheme:light;--ink:#1B1B1F;--quiet:#66666E;--pen:#2340A8;--yellow:#FFE27A;--blue:#C3DBFF;--pink:#FFCFD9;
+ --edge:max(22px,calc(50vw - 360px));--side:168px;--out:cubic-bezier(.2,.7,.2,1)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+[hidden]{display:none!important}
+body{margin:0;background:#FFF;color:var(--ink);font:400 17px/27px Newsreader,'Kohinoor Devanagari','Noto Serif Devanagari','Nirmala UI',Georgia,serif;font-optical-sizing:auto;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,p{margin:0;font-size:inherit;font-weight:inherit}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;text-align:inherit}
+:focus-visible{outline:2px solid var(--pen);outline-offset:4px;border-radius:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* Drawn by tesseract.js, behind everything */
+.tesseract{position:fixed;inset:0;z-index:-1;width:100%;height:100vh;height:100lvh;pointer-events:none}
+
+header{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;gap:20px;padding:6px var(--edge);background:#FFF;font-size:16px}
+header>*{display:flex;align-items:center;min-height:44px;white-space:nowrap;flex:none}
+header a{color:inherit;text-decoration:none}
+.mark{height:2.1em;width:auto;aspect-ratio:44/34;flex:none;overflow:visible;fill:none;stroke:var(--pen);stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+/* Written like a letter: top line, body, then the wind. site.js blows it again on a gust or under the mouse. */
+.mark path{stroke-dasharray:1 2;animation:write .35s ease-in-out .15s both}
+.mark path:nth-child(2){animation-duration:.55s;animation-delay:.45s}
+.mark .blow{animation-duration:.8s;animation-delay:.95s}
+@keyframes write{from{stroke-dashoffset:1.1}to{stroke-dashoffset:0}}
+.eye{color:var(--pen);font-variant-numeric:tabular-nums}
+.eye span{text-decoration:underline;text-underline-offset:.22em;text-decoration-thickness:1px}
+.eye[aria-pressed=true]{color:var(--ink)}
+
+/* Opening: one name, as a person writes it, as a computer stores it, and as a computer taught to read it */
+.open{padding:64px var(--edge) 56px;font-size:28px;line-height:1.5;letter-spacing:-.01em}
+h1>span{display:block;text-wrap:balance;transform-origin:0 100%}
+h1>span+span{margin-top:.25em}
+.pen{font-family:Hand,cursive;color:var(--pen);font-size:1.12em;line-height:1}
+.bytes{display:inline-block;font-size:.75em;letter-spacing:0;white-space:nowrap;margin-bottom:1.15em}
+.bytes mark{display:inline-block;line-height:1.35}
+.bytes mark:nth-child(3){background:var(--pink)}
+.wind mark{display:inline-block;line-height:1.1;margin-right:.04em}
+/* The bytes are read one letter at a time, then the word */
+.js .bytes mark,.js .wind mark{animation:read .5s var(--out) both}
+.js .bytes mark:nth-child(1){animation-delay:.7s}
+.js .bytes mark:nth-child(2){animation-delay:1.1s}
+.js .bytes mark:nth-child(3){animation-delay:1.5s}
+.js .wind mark{animation-delay:2.5s;animation-duration:.8s}
+@keyframes read{from{clip-path:inset(-10% 100% -120% 0)}to{clip-path:inset(-10% 0 -120% 0)}}
+/* A gust: the lines lean over and spring back, one after another */
+.gust>span{animation:lean 1.5s ease-out}
+.gust>span:nth-child(2){animation-delay:.07s}
+.gust>span:nth-child(1){animation-delay:.14s}
+@keyframes lean{18%{transform:translateX(5px) skewX(-9deg)}42%{transform:translateX(-1px) skewX(3deg)}64%{transform:skewX(-1.5deg)}82%{transform:skewX(.5deg)}}
+mark{position:relative;color:inherit;background:var(--yellow);padding:.06em .16em}
+mark+mark{background:var(--blue)}
+mark small{position:absolute;left:.4em;top:100%;margin-top:.3em;font-size:13px;line-height:1;color:var(--quiet)}
+
+/* The text: quiet names in the margin, prose beside them */
+.text{display:grid;grid-template-columns:var(--side) minmax(0,1fr);padding:0 var(--edge) 72px;row-gap:36px}
+.text>div{grid-column:2}
+h2{grid-column:1;font-size:16px;color:var(--quiet);line-height:27px}
+p+p{margin-top:.7em}
+.text a,.hold{color:var(--pen);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em;overflow-wrap:anywhere}
+.js .f{color:var(--pen);cursor:pointer;padding:4px 0}
+.js .f::after{content:'\2060+';margin-left:.12em;font-weight:400}
+.js .f[aria-expanded=true]::after{content:'\2060\2013'}
+.js .more:not(.shown){display:none}
+/* New words arrive in pen, then dry */
+.more.shown{animation:dry 1.4s ease-out}
+@keyframes dry{from{color:var(--pen);opacity:0}25%{color:var(--pen);opacity:1}}
+@media (hover:hover){.f:hover,.text a:hover,.hold:hover{background:#EDF1FC}.eye:hover{color:var(--ink)}}
+.sign{font:38px/1.5 Hand,cursive;color:var(--pen);margin-top:.35em!important;transform:rotate(-4deg);transform-origin:0 50%}
+.sign span:last-child{display:inline-block;padding-right:.1em;transition:clip-path 1.1s cubic-bezier(.5,0,.3,1) .2s;clip-path:inset(0)}
+.sign.wait span:last-child{clip-path:inset(0 100% 0 0)}
+
+/* Machine view: painted with the Custom Highlight API, so no text moves and words stay whole for screen readers */
+::highlight(tok0){background-color:#C3DBFF;color:#1B1B1F}
+::highlight(tok1){background-color:#FFE27A;color:#1B1B1F}
+::highlight(tok2){background-color:#FFCFD9;color:#1B1B1F}
+
+@media (max-width:600px){
+ .open{padding-top:36px;padding-bottom:52px;font-size:24px}
+ .text{grid-template-columns:minmax(0,1fr);row-gap:0;padding-bottom:48px}
+ .text>div{grid-column:1;margin-bottom:32px}
+ h2{margin-bottom:2px}
+}
+@media (max-width:400px){header{font-size:15px;gap:8px}}
+@media (max-width:360px){.open{font-size:21px}}
+@media (forced-colors:active){mark{outline:1px solid}}
+@media (prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition:none!important}}
+@media print{.tesseract,header .eye,.f::after{display:none!important}.js .more{display:inline!important}.sign.wait span{clip-path:none!important}}

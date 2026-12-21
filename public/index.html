@@ -1,184 +1,92 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description"
-        content="AI Engineer Portfolio - Specialized in Machine Learning, Deep Learning, and AI Solutions">
-    <meta name="keywords" content="AI Engineer, Machine Learning, Deep Learning, NLP, Portfolio">
-    <meta name="author" content="Pawan Sapkota Sharma">
-    <meta property="og:title" content="Pawan Sapkota Sharma- AI Engineer Portfolio">
-    <meta property="og:description" content="Passionate about building intelligent systems and AI solutions">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://pawansapkotasharma.com.np">
-    <link rel=" canonical" href="https://pawansapkotasharma.com.np">
-    <title>Your Name - AI Engineer Portfolio</title>
-    <link rel="stylesheet" href="assets/css/base.css">
-    <link rel="stylesheet" href="assets/css/layout.css">
-    <link rel="stylesheet" href="assets/css/component.css">
-    <link rel="stylesheet" href="assets/css/pages.css">
-    <link rel="icon" type="image/png" href="favicon.png">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pawan Sapkota Sharma</title>
+<meta name="description" content="I’m Pawan. I build Sopan Labs, a small AI lab in Kathmandu, and research how language models should read Nepali. Write to me to build something or do research together.">
+<link rel="canonical" href="https://www.pawansapkotasharma.com.np/">
+<meta property="og:type" content="profile">
+<meta property="og:url" content="https://www.pawansapkotasharma.com.np/">
+<meta property="og:title" content="Pawan Sapkota Sharma">
+<meta property="og:description" content="I teach machines to read handwriting, leases and Nepali.">
+<meta property="og:image" content="https://www.pawansapkotasharma.com.np/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script>document.documentElement.classList.add('js')</script>
+<script type="module" src="/assets/site.js"></script>
+<script type="module" src="/assets/tesseract.js"></script>
 </head>
-
 <body>
-    <header>
-        <nav>
-            <div class="logo">Pawan</div>
-            <button class="menu-toggle" aria-label="Toggle menu">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
-            <ul class="nav-menu">
-                <li><a href="#about">About</a></li>
-                <li><a href="#blog">Blog</a></li>
-                <li><a href="#skills">Skills</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-        </nav>
-    </header>
+<!-- The mark is प, the first letter of पवन. Its top line blows away as wind. favicon.svg is the same drawing, heavier. -->
+<header>
+ <a href="/" class="name" aria-label="Pawan Sapkota Sharma"><svg class="mark" viewBox="0 0 44 34" aria-hidden="true"><path pathLength="1" d="M2.5 12.5H20.5"/><path pathLength="1" d="M7.5 12.5V17A6.5 6.5 0 0 0 14 23.5H20.5M20.5 12.5V31.5"/><path class="blow" pathLength="1" d="M20.5 12.5C26 12.5 29 14.2 34 13.2 38.5 12.3 41 9.4 40.3 6.2 39.6 3 36.4 1.7 33.7 2.8 31 3.9 30.3 7 32 8.9"/></svg></a>
+ <button type="button" class="eye" aria-pressed="false" data-raw hidden>Read as a machine</button>
+</header>
 
-    <div class="container">
-        <section class="hero">
-            <h1>Hi, I'm <span class="highlight">Pawan Sapkota Sharma</span></h1>
-            <h2>ML Engineer</h2>
-            <p>Passionate about building intelligent systems and pushing the boundaries of artificial intelligence.
-                Specialized in machine learning, deep learning, and deploying AI solutions that solve real-world
-                problems.</p>
-            <div class="cta-buttons">
-                <a href="#projects" class="btn btn-primary">View My Work</a>
-                <a href="#contact" class="btn btn-secondary">Get In Touch</a>
-            </div>
-        </section>
+<main>
+<!-- The nine bytes are what UTF-8 stores for पवन, three to a letter. Pressing "the wind" sends a gust through the page. -->
+<div class="open">
+ <h1>
+  <span>I’m Pawan. In Nepali that’s <span class="pen" lang="ne">पवन</span>, the wind.</span>
+  <span>A computer sees <span class="sr" data-raw>nine bytes: </span><span class="bytes" data-raw><mark>e0 a4 aa<small lang="ne">प</small></mark><mark>e0 a4 b5<small lang="ne">व</small></mark><mark>e0 a4 a8<small lang="ne">न</small></mark></span></span>
+  <span>I teach it to read <button type="button" class="wind" data-raw><mark>the wind</mark></button>.</span>
+ </h1>
+</div>
 
-        <section id="blog">
-            <h2>Latest Blog Posts</h2>
-            <p class="section-subtitle">Sharing insights and experiences from the world of AI</p>
-            <div class="blog-grid">
-                <article class="blog-card">
-                    <div class="blog-image" aria-label="AI Robot">🤖</div>
-                    <div class="blog-card-content">
-                        <h3>Understanding Transformer Architecture</h3>
-                        <div class="blog-meta">
-                            <span>📅 Jan 10, 2026</span>
-                            <span>⏱️ 5 min read</span>
-                        </div>
-                        <p>A deep dive into how transformers revolutionized natural language processing and why they're
-                            the backbone of modern AI models like GPT and BERT.</p>
-                        <a href="blog/transformer-architecture.html" class="read-more">Read More →</a>
-                    </div>
-                </article>
-                <article class="blog-card">
-                    <div class="blog-image" aria-label="Brain">🧠</div>
-                    <div class="blog-card-content">
-                        <h3>Fine-tuning LLMs on Custom Data</h3>
-                        <div class="blog-meta">
-                            <span>📅 Jan 5, 2026</span>
-                            <span>⏱️ 8 min read</span>
-                        </div>
-                        <p>Step-by-step guide on how to fine-tune large language models for specific use cases,
-                            including best practices and common pitfalls to avoid.</p>
-                        <a href="blog/fine-tuning-llms.html" class="read-more">Read More →</a>
-                    </div>
-            </div>
-        </section>
+<!-- .more is folded away by site.js; the phrase before it opens it inside the sentence -->
+<div class="text">
+ <div>
+  <p>Most days it’s handwriting, leases and Nepali. I’m building <a href="https://sopanlabs.com">Sopan Labs</a>, a small AI lab in Kathmandu. We build tools for work people already do, like billing a customer or checking a loan file. What I care about most is what a tool does when it isn’t sure. It should ask a person, not guess.</p>
+  <p>I’m also a machine learning engineer at Fusemachines, and I research two things: how language models should read Nepali, and how they can tell who is speaking in a story.</p>
+  <p>If you have something to build, or research we could do together, <a href="#write">write to me</a>.</p>
+ </div>
 
-        <section id="about">
-            <h2>About Me</h2>
-            <p class="about-text">
-                I'm an AI Engineer with a passion for creating innovative solutions using cutting-edge artificial
-                intelligence technologies. With expertise in machine learning, neural networks, and natural language
-                processing, I strive to build systems that make a meaningful impact. I love tackling complex problems
-                and turning data into actionable insights.
-            </p>
-        </section>
+ <h2>Sopan Labs</h2>
+ <div>
+  <p>Sopan means steps, and there are three products so far: <span class="f">SajiloLedger</span><span class="more">, bookkeeping for small shops, open by invitation</span>, <span class="f">AIREI</span><span class="more">, loan file checks for property lenders, in development</span> and <span class="f">CAST</span><span class="more">, which reads stories aloud with a voice for every character, also in development</span>.</p>
+  <p>We also work with clients. Tell us about a job that is slow today, or still done by hand, and we’ll start from there.</p>
+ </div>
 
-        <section id="skills">
-            <h2>Technical Skills</h2>
-            <div class="skills-grid">
-                <div class="skill-card">
-                    <h3>Machine Learning</h3>
-                    <p>TensorFlow, PyTorch, Scikit-learn, Model Training & Optimization</p>
-                </div>
-                <div class="skill-card">
-                    <h3>Deep Learning</h3>
-                    <p>Neural Networks, CNNs, RNNs, Transformers, Computer Vision</p>
-                </div>
-                <div class="skill-card">
-                    <h3>NLP</h3>
-                    <p>BERT, GPT, Text Processing, Sentiment Analysis, LLMs</p>
-                </div>
-                <div class="skill-card">
-                    <h3>Programming</h3>
-                    <p>Python, SQL, Neo4j, Git</p>
-                </div>
-                <div class="skill-card">
-                    <h3>Cloud & MLOps</h3>
-                    <p>AWS, Docker, Kubernetes</p>
-                </div>
-                <div class="skill-card">
-                    <h3>Data Science</h3>
-                    <p>Pandas, NumPy, Data Visualization, Statistical Analysis</p>
-                </div>
-            </div>
-        </section>
+ <h2>Research</h2>
+ <div>
+  <p>I study where Nepali words should be cut. Language models read pieces of words, and Nepali keeps much of its grammar in the endings, so <span class="f">the cut matters</span>.<span class="more"> Take किताबहरू, “books”. Cut before हरू and both pieces mean something: book, and more than one. Cut in the wrong place and the pieces mean nothing on their own.</span> I’m building <a href="https://sabda-tokenizer.vercel.app">sabda</a>, a tokenizer for Nepali and English, and writing a paper on this with co-authors.</p>
+  <p>My other question is who is speaking. When you read a story aloud, you know which character says each line, even when the page doesn’t tell you. For CAST, our story reader, I study how a machine can <span class="f">work it out too</span>.<span class="more"> The hardest part is learning the cast. In “Pride and Prejudice”, Elizabeth, Lizzy and Eliza are one person. Miss that, and she gets three voices.</span></p>
+  <p>If you work on Nepali, or on reading stories aloud, I’d like to work with you.</p>
+ </div>
 
-        <section id="projects">
-            <h2>Featured Projects</h2>
-            <div class="projects-grid">
-                <article class="project-card">
-                    <div class="project-card-content">
-                        <h3>AI Chatbot System</h3>
-                        <p>Developed an intelligent conversational AI using transformer models that handles customer
-                            queries with 95% accuracy.</p>
-                        <div class="project-tags">
-                            <span class="tag">Python</span>
-                            <span class="tag">NLP</span>
-                            <span class="tag">Transformers</span>
-                        </div>
-                    </div>
-                </article>
-                <article class="project-card">
-                    <div class="project-card-content">
-                        <h3>Image Classification Model</h3>
-                        <p>Built a deep learning model for medical image analysis achieving 98% accuracy in disease
-                            detection.</p>
-                        <div class="project-tags">
-                            <span class="tag">PyTorch</span>
-                            <span class="tag">Computer Vision</span>
-                            <span class="tag">CNN</span>
-                        </div>
-                    </div>
-                </article>
-               
-            </div>
-        </section>
+ <h2>Fusemachines</h2>
+ <div>
+  <p>Since 2023 I have worked on systems that read documents, so that people don’t have to type them in. One reads <span class="f">leases</span>.<span class="more"> Landlords upload them in bulk, as PDFs, Word files, spreadsheets or photos. It returns the tenants, units, rent and late fees, and asks when two documents disagree. It used to call the model twice for each lease. Now it calls once.</span> One checks <span class="f">loan files</span>.<span class="more"> A property loan arrives as a stack of leases, tax returns, rent rolls and more, nine kinds in all. It reads the stack and tells the underwriter what is missing, out of date or contradictory.</span> And one reads <span class="f">bank forms filled in by hand</span>.<span class="more"> They come in English and Nepali. It finds the right pages, straightens them, reads the writing and the tick boxes, and maps each answer to the bank’s own codes. A new form needs one blank copy and no retraining.</span></p>
+ </div>
 
-        <section id="contact">
-            <h2>Get In Touch</h2>
-            <div class="contact-info">
-                <p class="contact-title">Let's work together on exciting AI projects!</p>
-                <p class="contact-subtitle">Feel free to reach out for collaborations or just a friendly chat.</p>
-                <div class="contact-links">
-                    <a href="mailto:sapkotapawan099@gmail.com" aria-label="Email">📧 Email</a>
-                    <a href="https://www.linkedin.com/in/pawan-sapkota-sharma-7030ab20b/" target="_blank" rel="noopener noreferrer"
-                        aria-label="LinkedIn">💼 LinkedIn</a>
-                    <a href="https://github.com/sapk-pa1" target="_blank" rel="noopener noreferrer"
-                        aria-label="GitHub">💻 GitHub</a>
-                    
-                </div>
-            </div>
-        </section>
-    </div>
+ <h2>Teaching</h2>
+ <div>
+  <p>I teach Python, AI and machine learning to undergraduates at Acme Engineering College, and mentor fellows in the Fusemachines AI Fellowship. I’m also <span class="f">a student again</span>.<span class="more"> It’s a master’s in Computer System and Knowledge Engineering at Pulchowk Campus, until 2028. My bachelor’s, in electronics and communication, is from the same campus.</span></p>
+ </div>
 
-    <footer>
-        <p>&copy; 2026 Pawan Sapkota Sharma. All rights reserved.</p>
-    </footer>
+ <h2>On paper</h2>
+ <div>
+  <p>I’m certified in <a href="https://cp.certmetrics.com/amazon/en/public/verify/credential/c20fedeb9aa8464da853e7e4e6f8a286">machine learning by AWS</a> and as a <a href="https://www.credly.com/badges/70f5b341-a522-4194-b60a-3484f35f92ac">Claude architect by Anthropic</a>. My tools are mostly <span class="f">Python and PyTorch</span><span class="more">, with FastAPI, OpenCV, Gemini, Claude, LangGraph, Docker, Google Cloud and AWS around them</span>.</p>
+ </div>
 
-    <script type="module" src="assets/js/main.js"></script>
+ <!-- Shown by tesseract.js, which also gives the button its words -->
+ <h2 class="behind" hidden>Behind this</h2>
+ <div class="behind" hidden>
+  <p>The shape behind these words is a tesseract, a cube with a fourth dimension. It moves when you do. If it distracts you, ask it to <button type="button" class="hold" data-raw>hold still</button>.</p>
+ </div>
 
+ <h2 id="write">Write to me</h2>
+ <div>
+  <p>To build something with Sopan Labs: <a href="mailto:hello@sopanlabs.com">hello@sopanlabs.com</a></p>
+  <p>For research, or anything else: <a href="mailto:sapkotapawan099@gmail.com">sapkotapawan099@gmail.com</a></p>
+  <p>I’m also on <a href="https://github.com/sapk-pa1" rel="me">GitHub</a> and <a href="https://www.linkedin.com/in/pawan-sapkota-sharma-7030ab20b/" rel="me">LinkedIn</a>.</p>
+  <p class="sign" lang="ne" data-raw><span class="sr" lang="en">Pawan</span><span aria-hidden="true">पवन</span></p>
+ </div>
+</div>
+</main>
+<span class="sr" id="status" role="status" data-raw></span>
 </body>
-
 </html>
